@@ -19,7 +19,7 @@
   /* ——— Google Maps: la ciudad se afina con <body data-city="José Leonardo Ortiz, Chiclayo"> ——— */
   var city = (body.getAttribute("data-city") || "").trim();
   if (city) {
-    var place = "Calle de la Conquista 751, " + city + ", Perú";
+    var place = "Calle de la Conquista 7515, " + city + ", Perú";
     var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
     document.querySelectorAll("[data-maps]").forEach(function (a) {
       a.setAttribute("href", mapsUrl);
