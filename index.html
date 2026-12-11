@@ -145,7 +145,7 @@
           "latitude": -6.750077,
           "longitude": -79.838407
         },
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=-6.750077,-79.838407",
+        "hasMap": "https://www.google.com/maps?cid=3498599779558807725",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Carta",
@@ -172,9 +172,9 @@
 <!--
   WhatsApp: escribe el número con código de país en data-whatsapp (solo dígitos, ej. 51987654321).
   Mientras esté vacío, todos los enlaces [data-wa] permanecen ocultos.
-  Ubicación: data-coords (lat,lng del carrito) manda sobre data-city para el mapa y todos los enlaces de Google Maps.
+  Ubicación: data-maps-url (ficha «Conquista 1571» de Google Maps) alimenta todos los enlaces [data-maps]; el mapa incrustado lleva su src fijo en el iframe.
 -->
-<body data-whatsapp="51975277584" data-coords="-6.750077,-79.838407" data-city="José Leonardo Ortiz, Chiclayo" data-wa-text="Hola Coco Loco, quiero un coco helado">
+<body data-whatsapp="51975277584" data-maps-url="https://www.google.com/maps?cid=3498599779558807725" data-wa-text="Hola Coco Loco, quiero un coco helado">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="bar" data-bar>
@@ -184,7 +184,7 @@
       <a href="#galeria">Galería</a>
       <a href="#donde">Dónde estamos</a>
     </nav>
-    <a class="btn btn--sm" title="Cómo llegar a Coco Loco en Google Maps" href="https://www.google.com/maps/search/?api=1&amp;query=-6.750077,-79.838407" data-maps target="_blank" rel="noopener">Cómo llegar</a>
+    <a class="btn btn--sm" title="Cómo llegar a Coco Loco en Google Maps" href="https://www.google.com/maps?cid=3498599779558807725" data-maps target="_blank" rel="noopener">Cómo llegar</a>
   </header>
 
   <main id="contenido">
@@ -198,7 +198,7 @@
         </h1>
         <p class="hero__lead">Para el calor de Chiclayo: coco natural, bien helado, a S/&nbsp;3.00. Te esperamos bajo el paraguas de colores, en la Calle de la Conquista&nbsp;#1571.</p>
         <div class="actions">
-          <a class="btn" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=-6.750077,-79.838407" target="_blank" rel="noopener">
+          <a class="btn" data-maps href="https://www.google.com/maps?cid=3498599779558807725" target="_blank" rel="noopener">
             Cómo llegar
             <svg class="btn__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -271,7 +271,7 @@
           <h2 id="where-title" class="reveal">Te esperamos en Chiclayo.</h2>
           <address class="where__addr reveal">Calle de la Conquista&nbsp;#1571<br>José Leonardo Ortiz, Chiclayo</address>
           <div class="actions reveal">
-            <a class="btn btn--ink" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=-6.750077,-79.838407" target="_blank" rel="noopener">
+            <a class="btn btn--ink" data-maps href="https://www.google.com/maps?cid=3498599779558807725" target="_blank" rel="noopener">
               Abrir en Google Maps
               <svg class="btn__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5.5 14.5 14.5 5.5M7 5.5h7.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -283,7 +283,7 @@
             class="map"
             data-map
             title="Mapa de Google Maps: Coco Loco, Calle de la Conquista 1571, José Leonardo Ortiz, Chiclayo"
-            src="https://www.google.com/maps?q=-6.750077,-79.838407(Coco+Loco)&amp;hl=es&amp;z=18&amp;output=embed"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d-79.83840722560298!3d-6.750076593246469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x904ceec9fd045d25%3A0x308d85f68fdcd8ad!2sConquista%201571%2C%20Jos%C3%A9%20Leonardo%20Ortiz%2014003!5e0!3m2!1ses-419!2spe!4v1796953468658!5m2!1ses-419!2spe"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
@@ -309,7 +309,7 @@
       <div class="footer__info">
         <address>Calle de la Conquista #1571<br>José Leonardo Ortiz, Chiclayo</address>
         <p>Coco helado natural · S/&nbsp;3.00</p>
-        <p><a data-maps href="https://www.google.com/maps/search/?api=1&amp;query=-6.750077,-79.838407" target="_blank" rel="noopener">Google Maps</a></p>
+        <p><a data-maps href="https://www.google.com/maps?cid=3498599779558807725" target="_blank" rel="noopener">Google Maps</a></p>
         <p><a data-wa hidden target="_blank" rel="noopener">WhatsApp</a></p>
       </div>
     </div>
