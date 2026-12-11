@@ -52,7 +52,9 @@
         "name": "Coco Loco",
         "url": "https://cocoslocos.edxoz.com/",
         "inLanguage": "es-PE",
-        "publisher": { "@id": "https://cocoslocos.edxoz.com/#negocio" }
+        "publisher": {
+          "@id": "https://cocoslocos.edxoz.com/#negocio"
+        }
       },
       {
         "@type": "WebPage",
@@ -61,9 +63,15 @@
         "description": "Cocos helados naturales a S/ 3.00 en Calle de la Conquista #751, José Leonardo Ortiz, Chiclayo.",
         "url": "https://cocoslocos.edxoz.com/",
         "inLanguage": "es-PE",
-        "isPartOf": { "@id": "https://cocoslocos.edxoz.com/#website" },
-        "about": { "@id": "https://cocoslocos.edxoz.com/#negocio" },
-        "primaryImageOfPage": { "@id": "https://cocoslocos.edxoz.com/#imagen-principal" }
+        "isPartOf": {
+          "@id": "https://cocoslocos.edxoz.com/#website"
+        },
+        "about": {
+          "@id": "https://cocoslocos.edxoz.com/#negocio"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://cocoslocos.edxoz.com/#imagen-principal"
+        }
       },
       {
         "@type": "ImageObject",
@@ -72,6 +80,31 @@
         "width": 736,
         "height": 1600,
         "caption": "Carrito de cocos helados Coco Loco con paraguas de colores y pizarra de precios en José Leonardo Ortiz, Chiclayo"
+      },
+      {
+        "@type": "Product",
+        "@id": "https://cocoslocos.edxoz.com/#coco-helado",
+        "name": "Coco helado natural",
+        "description": "Coco natural servido helado, en el carrito de Coco Loco, José Leonardo Ortiz, Chiclayo.",
+        "image": [
+          "https://cocoslocos.edxoz.com/assets/detalle-cocos.jpg",
+          "https://cocoslocos.edxoz.com/assets/hero-carrito.jpg"
+        ],
+        "brand": {
+          "@type": "Brand",
+          "name": "Coco Loco"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://cocoslocos.edxoz.com/",
+          "price": "3.00",
+          "priceCurrency": "PEN",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": {
+            "@id": "https://cocoslocos.edxoz.com/#negocio"
+          }
+        }
       },
       {
         "@type": "FoodEstablishment",
@@ -85,7 +118,11 @@
         "priceRange": "S/ 3",
         "currenciesAccepted": "PEN",
         "url": "https://cocoslocos.edxoz.com/",
-        "image": ["https://cocoslocos.edxoz.com/assets/hero-carrito.jpg", "https://cocoslocos.edxoz.com/assets/galeria-3.jpg", "https://cocoslocos.edxoz.com/assets/galeria-2.jpg"],
+        "image": [
+          "https://cocoslocos.edxoz.com/assets/hero-carrito.jpg",
+          "https://cocoslocos.edxoz.com/assets/galeria-3.jpg",
+          "https://cocoslocos.edxoz.com/assets/galeria-2.jpg"
+        ],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Calle de la Conquista 751",
@@ -94,8 +131,14 @@
           "addressCountry": "PE"
         },
         "areaServed": [
-          { "@type": "City", "name": "Chiclayo" },
-          { "@type": "AdministrativeArea", "name": "José Leonardo Ortiz" }
+          {
+            "@type": "City",
+            "name": "Chiclayo"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "José Leonardo Ortiz"
+          }
         ],
         "hasMap": "https://www.google.com/maps/search/?api=1&query=Calle%20de%20la%20Conquista%20751%2C%20Jos%C3%A9%20Leonardo%20Ortiz%2C%20Chiclayo%2C%20Per%C3%BA",
         "hasOfferCatalog": {
@@ -108,15 +151,14 @@
               "priceCurrency": "PEN",
               "availability": "https://schema.org/InStock",
               "itemOffered": {
-                "@type": "Product",
-                "name": "Coco helado natural",
-                "description": "Coco natural servido helado.",
-                "image": "https://cocoslocos.edxoz.com/assets/detalle-cocos.jpg"
+                "@id": "https://cocoslocos.edxoz.com/#coco-helado"
               }
             }
           ]
         },
-        "mainEntityOfPage": { "@id": "https://cocoslocos.edxoz.com/#pagina" }
+        "mainEntityOfPage": {
+          "@id": "https://cocoslocos.edxoz.com/#pagina"
+        }
       }
     ]
   }
