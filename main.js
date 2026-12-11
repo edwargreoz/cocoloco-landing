@@ -68,8 +68,11 @@
 
   /* ——— Galería: visor de fotos (sin pies de foto) ——— */
   var viewer = document.querySelector("[data-viewer]");
-  var viewerImg = document.querySelector("[data-viewer-img]");
-  if (viewer && viewerImg && typeof viewer.showModal === "function") {
+  if (viewer && typeof viewer.showModal === "function") {
+    var viewerImg = document.createElement("img");
+    viewerImg.className = "viewer__img";
+    viewerImg.decoding = "async";
+    viewer.appendChild(viewerImg);
     document.querySelectorAll(".tile").forEach(function (tile) {
       tile.addEventListener("click", function () {
         var img = tile.querySelector("img");

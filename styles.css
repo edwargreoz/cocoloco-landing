@@ -12,6 +12,7 @@
   --accent-ink: #fff8e8;
   --sun: #f4b516;
   --umb-red: #d93a2b;
+  --umb-red-deep: #c4301f; /* rojo del paraguas para texto: 4.7:1 sobre el papel */
   --umb-green: #2f9e4a;
   --board: #12161e;
   --chalk: #f6ebd3;
@@ -219,6 +220,9 @@ a {
 }
 
 .bar__mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.625rem;
@@ -263,42 +267,79 @@ a {
 
 /* ——— Portada ——— */
 .hero {
+  --word: min(22vw, 15rem);
   position: relative;
   display: grid;
-  gap: 40px;
+  gap: 28px;
   padding: calc(var(--bar-h) + 12px) var(--edge) 72px;
+  overflow-x: clip;
   background: var(--paper) url("assets/fondo-sol-portada.jpg") right top / cover no-repeat;
 }
 
 .hero__media {
   position: relative;
+  z-index: 1;
+  pointer-events: none;
   order: -1;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  isolation: isolate;
+  /* hueco bajo el carrito: la palabra queda debajo, como el suelo sobre el que está */
+  padding-bottom: calc(var(--word) * 1.45);
 }
 
-.hero__main {
-  aspect-ratio: 1 / 1;
-  border-radius: var(--r);
-  overflow: hidden;
-  background: var(--paper-2);
-  animation: clip-in 1000ms var(--ease-out) 100ms both;
+.hero__copy {
+  position: relative;
+  z-index: 1;
 }
 
-.hero__main img {
+/* Palabra monumental: imagen tipográfica decorativa (aria-hidden); el h1 real va aparte.
+   Ocupa la misma celda que el carrito y asoma por debajo: el carrito está de pie sobre ella. */
+.hero__word {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  align-self: end;
+  z-index: 0;
+  margin: 0;
+  translate: 0 0.1em;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: var(--word);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: var(--accent);
+  user-select: none;
+  pointer-events: none;
+  animation: rise 900ms var(--ease-out) 60ms both;
+}
+
+.hero__word span {
+  display: block;
+}
+
+.hero__word span:nth-child(2) {
+  color: var(--umb-red-deep);
+}
+
+.hero__cart {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  width: 68%;
+  margin: 0 auto;
+  animation: rise 900ms var(--ease-out) 160ms both;
+}
+
+.hero__cart img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 38%;
-  animation: settle 1500ms var(--ease-out) 100ms both;
-}
-
-.hero__inset {
-  display: none;
+  height: auto;
 }
 
 .seal {
   position: absolute;
-  right: 14px;
-  bottom: -34px;
+  top: 2%;
+  right: 4%;
   z-index: 2;
   display: grid;
   place-content: center;
@@ -411,13 +452,14 @@ a {
 }
 
 .sign__words .w {
-  display: block;
-  font-size: clamp(2.5rem, 1.2rem + 5.4vw, 4.75rem);
+  display: inline-block;
+  font-size: clamp(1.875rem, 0.6rem + 5.4vw, 4.75rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
 
 .w--cream {
+  display: block;
   color: var(--chalk);
 }
 
@@ -426,6 +468,7 @@ a {
 }
 
 .w--rose {
+  margin-left: 0.22em;
   color: var(--chalk-rose);
 }
 
@@ -804,12 +847,6 @@ a {
   }
 }
 
-@keyframes settle {
-  from {
-    transform: scale(1.07);
-  }
-}
-
 @keyframes pop {
   from {
     opacity: 0;
@@ -820,10 +857,10 @@ a {
 
 /* Profundidad al hacer scroll (mejora progresiva; sin soporte queda estático) */
 @supports (animation-timeline: view()) {
-  .hero__inset img {
-    animation: drift linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0 70vh;
+  .hero__word {
+    animation: rise 900ms var(--ease-out) 60ms both, word-drift linear both;
+    animation-timeline: auto, scroll(root block);
+    animation-range: normal, 0 70vh;
   }
 
   .footer__mark {
@@ -833,12 +870,9 @@ a {
   }
 }
 
-@keyframes drift {
-  from {
-    transform: scale(1.14) translateY(0);
-  }
+@keyframes word-drift {
   to {
-    transform: scale(1.14) translateY(-7%);
+    transform: translateY(9vh);
   }
 }
 
@@ -862,8 +896,12 @@ a {
     gap: 28px;
   }
 
-  .hero__main {
-    aspect-ratio: 4 / 3;
+  .hero {
+    --word: min(15vw, 10rem);
+  }
+
+  .hero__cart {
+    width: min(50%, 340px);
   }
 
   .sign__photo {
@@ -897,31 +935,28 @@ a {
     justify-self: end;
   }
 
-  .hero__main {
-    aspect-ratio: 4 / 5;
-    max-height: calc(100svh - var(--bar-h) - 120px);
+  .hero__cart {
+    width: min(100%, calc((100svh - var(--bar-h) - 72px - var(--word) * 0.8) * 0.79));
+    margin-inline: auto 0;
   }
 
-  .hero__inset {
-    display: block;
-    position: absolute;
-    left: -56px;
-    bottom: -32px;
-    z-index: 2;
-    width: 27%;
-    aspect-ratio: 3 / 4;
-    border: 6px solid var(--paper);
-    border-radius: calc(var(--r) + 4px);
-    overflow: hidden;
-    animation: rise 800ms var(--ease-out) 520ms both;
+  .hero__word {
+    --word: min(21vw, 20rem);
+    white-space: nowrap;
   }
 
-  .hero__inset img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-    transform: scale(1.14);
+  .hero__word span {
+    display: inline;
+  }
+
+  .hero__media {
+    grid-column: 2;
+    padding-bottom: calc(var(--word) * 0.8);
+  }
+
+  .hero__copy {
+    grid-row: 1;
+    grid-column: 1;
   }
 
   .seal {
@@ -941,7 +976,7 @@ a {
   }
 
   .sign__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
     align-items: center;
     gap: clamp(64px, 9vw, 140px);
   }
@@ -1025,22 +1060,16 @@ a {
     }
   }
 
-  @keyframes settle {
-    from {
-      transform: none;
-    }
-  }
-
   @keyframes pop {
     from {
       opacity: 0;
     }
   }
 
-  @keyframes drift {
+  @keyframes word-drift {
     from,
     to {
-      transform: scale(1.14);
+      transform: none;
     }
   }
 
@@ -1070,3 +1099,41 @@ a {
 
 /* <address> semántico: sin cursiva por defecto */
 address { font-style: normal; }
+
+/* ——— Burbuja de WhatsApp (flotante, abajo a la derecha) ——— */
+.wa-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #128c7e;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  animation: pop 650ms var(--ease-out) 1200ms both;
+}
+
+.wa-fab[hidden] {
+  display: none;
+}
+
+.wa-fab:active {
+  transform: scale(0.94);
+}
+
+.wa-fab:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-fab:hover {
+    background: #0e7468;
+    transform: scale(1.06);
+  }
+}
