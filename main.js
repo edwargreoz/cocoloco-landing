@@ -16,17 +16,24 @@
     });
   }
 
-  /* ——— Google Maps: la ciudad se afina con <body data-city="José Leonardo Ortiz, Chiclayo"> ——— */
+  /* ——— Google Maps: <body data-coords="lat,lng"> manda; si falta, se usa data-city ——— */
+  var coords = (body.getAttribute("data-coords") || "").replace(/\s+/g, "");
   var city = (body.getAttribute("data-city") || "").trim();
-  if (city) {
-    var place = "Calle de la Conquista 7515, " + city + ", Perú";
-    var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
+  var target = null;
+  if (/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(coords)) {
+    target = { query: coords, embed: coords + "(Coco+Loco)" };
+  } else if (city) {
+    var place = "Calle de la Conquista 1571, " + city + ", Perú";
+    target = { query: encodeURIComponent(place), embed: encodeURIComponent(place) };
+  }
+  if (target) {
+    var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + target.query;
     document.querySelectorAll("[data-maps]").forEach(function (a) {
       a.setAttribute("href", mapsUrl);
     });
     var embed = document.querySelector("[data-map]");
     if (embed) {
-      embed.setAttribute("src", "https://www.google.com/maps?q=" + encodeURIComponent(place) + "&hl=es&z=17&output=embed");
+      embed.setAttribute("src", "https://www.google.com/maps?q=" + target.embed + "&hl=es&z=18&output=embed");
     }
   }
 
